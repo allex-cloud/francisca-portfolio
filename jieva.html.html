@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Francisca Kavete | Cybersecurity & Dev Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            font-family: 'Open Sans', sans-serif;
+            color: #0a2a38;
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+
+        .portfolio {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .header-section {
+            background: #0B2B40;
+            padding: 2rem 2.5rem 1.8rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid #14b0a6;
+        }
+
+        .personal-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .name-title h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            color: white;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #c6f0ec;
+            border-left: 2px solid #14b0a6;
+            margin-top: 8px;
+        }
+
+        .contact-details {
+            text-align: right;
+        }
+
+        .contact-details p {
+            color: #e0edf2;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .contact-details i {
+            color: #14b0a6;
+            width: 24px;
+        }
+
+        .institution {
+            background: #0f2c36;
+            padding: 0.7rem 1.2rem;
+            border-radius: 28px;
+            margin-top: 1rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #b9e2de;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2.5rem;
+        }
+
+        .card-module {
+            background: #ffffff;
+            border-radius: 24px;
+            margin-bottom: 1.8rem;
+            border: 1px solid #e9f0f5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #ecf3f8;
+            padding: 1rem 1.5rem;
+            background: #fbfefe;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .module-header i {
+            font-size: 1.5rem;
+            color: #0B2B40;
+            background: #e2f0f5;
+            padding: 8px;
+            border-radius: 14px;
+        }
+
+        .module-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #0B2B40;
+        }
+
+        .module-content {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .skill-badge {
+            background: #eaf5f8;
+            color: #0b5e5a;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            border-left: 3px solid #14b0a6;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .course-list, .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .course-list li, .interest-list li {
+            background: #F4F9FE;
+            padding: 6px 16px;
+            border-radius: 32px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-list li i, .interest-list li i {
+            color: #14b0a6;
+        }
+
+        .project-card {
+            background: #F9FDFF;
+            border-radius: 20px;
+            padding: 1rem;
+            border: 1px solid #dde9f0;
+            margin-top: 8px;
+        }
+
+        .code-block {
+            background: #0d2a2f;
+            color: #bef2ea;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            padding: 12px;
+            border-radius: 18px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .results-placeholder {
+            background: #F0F6FA;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px dashed #14b0a6;
+        }
+
+        .results-images {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .img-mock {
+            background: #e2eef4;
+            border-radius: 20px;
+            padding: 12px;
+            width: 180px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #0f5c68;
+        }
+
+        .img-mock img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .img-mock img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        hr {
+            margin: 16px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #e0eaf0, #14b0a6, #e0eaf0);
+        }
+
+        /* LIGHTBOX STYLES */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10001;
+            transition: 0.3s;
+        }
+
+        .lightbox .close-lightbox:hover {
+            color: #14b0a6;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            .personal-info {
+                flex-direction: column;
+            }
+            .contact-details {
+                text-align: left;
+            }
+            .contact-details p {
+                justify-content: flex-start;
+            }
+            .name-title h1 {
+                font-size: 2rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1.2rem;
+            border-top: 1px solid #ecf3f8;
+            color: #6f94a3;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+<div class="portfolio">
+    <div class="header-section">
+        <div class="personal-info">
+            <div class="name-title">
+                <h1>Francisca Kavete</h1>
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i> Cybersecurity · Developer · Class 23s
+                </div>
+                <div class="institution">
+                    <i class="fas fa-university"></i> Kenya Coast National Polytechnic <br>
+                    <span style="font-size:0.8rem;">📘 Certificate (2023-2025) | Admission: 57670 (2023/2024) | Class 23s</span>
+                </div>
+            </div>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> nzomokavete@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i> 0711619451</p>
+                <p><i class="fab fa-github"></i> github.com/franciscakavete</p>
+                <p><i class="fas fa-id-card"></i> Admission 2025: 6780</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2>About Me</h2>
+                </div>
+                <div class="module-content">
+                    <p>I'm Francisca, a Cybersecurity & Software Development student at Kenya Coast National Polytechnic. I blend security mindset with modern web technologies. Currently building real-world solutions like <strong>Ajira</strong> – an online job opportunities platform. Passionate about ethical hacking, full-stack development, and creating digital tools that empower communities.</p>
+                </div>
+            </div>
+
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>Technical Skills</h2>
+                </div>
+                <div class="module-content">
+                    <div class="skill-tags">
+                        <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-badge"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="skill-badge"><i class="fas fa-plus-circle"></i> C+</span>
+                        <span class="skill-badge"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="skill-badge"><i class="fas fa-database"></i> MySQL</span>
+                        <span class="skill-badge"><i class="fas fa-code"></i> Visual Studio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-book"></i>
+                    <h2>Courses Undertaken</h2>
+                </div>
+                <div class="module-content">
+                    <ul class="course-list">
+                        <li><i class="fas fa-network-wired"></i> Networking</li>
+                        <li><i class="fas fa-desktop"></i> Computer Maintenance</li>
+                        <li><i class="fas fa-shield-alt"></i> DCP</li>
+                        <li><i class="fas fa-database"></i> DBMS</li>
+                        <li><i class="fas fa-window-maximize"></i> Operating Systems</li>
+                        <li><i class="fas fa-tasks"></i> Manage Operating System</li>
+                        <li><i class="fas fa-briefcase"></i> Employability Skills</li>
+                        <li><i class="fas fa-leaf"></i> Environmental Literacy</li>
+                        <li><i class="fas fa-comments"></i> Communication Skills</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-rocket"></i>
+                    <h2>Featured Project: Ajira</h2>
+                </div>
+                <div class="module-content">
+                    <div class="project-card">
+                        <p><strong><i class="fas fa-briefcase"></i> Ajira – Online Job Opportunities App</strong></p>
+                        <div class="code-block">
+                            <i class="fas fa-lock"></i> <strong>package.json (dependencies)</strong><br>
+                            {<br>
+                            &nbsp;&nbsp;"@heroicons/react": "^2.1.4",<br>
+                            &nbsp;&nbsp;"@tailwindcss/forms": "^0.5.7",<br>
+                            &nbsp;&nbsp;"@vercel/postgres": "^0.8.0",<br>
+                            &nbsp;&nbsp;"bcrypt": "^5.1.1",<br>
+                            &nbsp;&nbsp;"next": "15.0.0-canary.56",<br>
+                            &nbsp;&nbsp;"next-auth": "5.0.0-beta.19"<br>
+                            &nbsp;&nbsp;}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS SECTION WITH CLICKABLE IMAGES -->
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-image"></i>
+                    <h2>Academic Results</h2>
+                </div>
+                <div class="module-content">
+                    <div class="results-placeholder">
+                        <p><i class="fas fa-file-alt"></i> <strong>Click on any image to expand</strong></p>
+                        <div class="results-images">
+                            <div class="img-mock">
+                                <img src="results 1.jpeg" alt="Result Slip 1 - Semester 1" onclick="openLightbox(this.src)">
+                                <p><strong>📄 Result Slip 1</strong><br>Semester 1</p>
+                            </div>
+                            <div class="img-mock">
+                                <img src="results 2.jpeg" alt="Result Slip 2 - Semester 2" onclick="openLightbox(this.src)">
+                                <p><strong>📊 Result Slip 2</strong><br>Semester 2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEE STRUCTURE SECTION WITH CLICKABLE IMAGE -->
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-receipt"></i>
+                    <h2>Fee Structure</h2>
+                </div>
+                <div class="module-content">
+                    <div style="background: #F0F6FA; border-radius: 16px; padding: 16px; text-align: center;">
+                        <img src="fee structure.jpeg" alt="Fee Structure" onclick="openLightbox(this.src)" style="width: 100%; border-radius: 12px; cursor: pointer; transition: 0.2s;">
+                        <p style="margin-top: 12px; font-size: 0.75rem; color: #14b0a6;"><i class="fas fa-search-plus"></i> Click image to expand and view full fee structure</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-module">
+                <div class="module-header">
+                    <i class="fas fa-heart"></i>
+                    <h2>Interests</h2>
+                </div>
+                <div class="module-content">
+                    <ul class="interest-list">
+                        <li><i class="fas fa-shield-haltered"></i> Ethical Hacking</li>
+                        <li><i class="fas fa-code-branch"></i> Full-Stack Dev</li>
+                        <li><i class="fas fa-cloud-upload-alt"></i> Cloud Security</li>
+                        <li><i class="fas fa-lock"></i> Penetration Testing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-shield-alt"></i> Francisca Kavete · Cybersecurity & Full-Stack Developer · Kenya Coast National Polytechnic  
+        <span style="margin:0 8px">|</span>  <i class="fab fa-github"></i> github.com/franciscakavete  <span style="margin:0 8px">|</span>  📞 0711619451
+    </footer>
+</div>
+
+<!-- LIGHTBOX JAVASCRIPT -->
+<script>
+// Create lightbox element
+const lightbox = document.createElement('div');
+lightbox.id = 'lightbox';
+lightbox.className = 'lightbox';
+lightbox.innerHTML = `
+    <span class="close-lightbox">&times;</span>
+    <img id="lightbox-img" src="" alt="Expanded view">
+`;
+document.body.appendChild(lightbox);
+
+// Get elements
+const lightboxElement = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.close-lightbox');
+
+// Function to open lightbox
+function openLightbox(imageSrc) {
+    lightboxImg.src = imageSrc;
+    lightboxElement.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent scrolling
+}
+
+// Close lightbox function
+function closeLightbox() {
+    lightboxElement.classList.remove('active');
+    document.body.style.overflow = ''; // Restore scrolling
+}
+
+// Close when clicking X
+closeBtn.onclick = closeLightbox;
+
+// Close when clicking background (but not the image)
+lightboxElement.onclick = function(e) {
+    if (e.target === lightboxElement) {
+        closeLightbox();
+    }
+}
+
+// Close with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightboxElement.classList.contains('active')) {
+        closeLightbox();
+    }
+});
+</script>
+
+</body>
+</html>
